@@ -16,6 +16,11 @@ app.use(cors());
 
 app.use("/api/v1/texts", require("./routes/textRoutes"));
 
+app.use("/api/v1/files", require("./routes/fileRoutes"));
+
+app.use("/uploads", express.static("uploads"));
+
+
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on PORT: ${process.env.PORT}`);
 });
